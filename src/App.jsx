@@ -6,6 +6,7 @@ import { useOnlineStatus } from './useOnlineStatus'
 import { useSync } from './useSync'
 import './App.css'
 import ConflictManager from './ConflictManager'
+import VersionHistory from './VersionHistory'
 
 const STATUS_OPTIONS = ['To Do', 'In Progress', 'Done']
 const ACTIVE_KEY = 'statesync-active-project' // remembers which workspace was open
@@ -322,9 +323,23 @@ function App({ user, onSignOut }) {
                   placeholder="Name your workspace"
                 />
               </div>
-              <button className="btn btn-danger" onClick={() => handleDelete(currentId)}>
-                Delete
-              </button>
+                            <div className="title-actions">
+                <VersionHistory
+                  user={user}
+                  workspace={activeWorkspace}
+                  isOnline={isOnline}
+                  onRestore={(version) =>
+                    updateActive({
+                      title: version.title,
+                      taskStatus: version.task_status,
+                      content: version.content,
+                    })
+                  }
+                />
+                <button className="btn btn-danger" onClick={() => handleDelete(currentId)}>
+                  Delete
+                </button>
+              </div>
             </div>
           </section>
 
